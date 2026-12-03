@@ -9,6 +9,12 @@
       # tomcat_address: "127.0.0.1"
       tomcat_instances:
         - name: "tomcat"
+        - name: "tomcat-version-11"
+          version: 11
+          shutdown_port: 8030
+          non_ssl_connector_port: 8094
+          ssl_connector_port: 8456
+          ajp_port: 8022
         # - name: "tomcat-version-7"
         #   version: 7
         #   shutdown_port: 8007

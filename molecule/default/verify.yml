@@ -20,3 +20,16 @@
       register: this
       failed_when:
         - "'successfully installed Tomcat' in this.content"
+
+    - name: Check if port 8094 (the instance with an explicit version 11) is available
+      ansible.builtin.wait_for:
+        port: 8094
+
+    - name: Get the version of the Tomcat 11 instance
+      ansible.builtin.command:
+        cmd: /opt/tomcat-version-11/bin/version.sh
+      register: tomcat_verify_version_11
+      changed_when:
+        - false
+      failed_when:
+        - "'Apache Tomcat/11' not in tomcat_verify_version_11.stdout"
