@@ -22,6 +22,14 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
       # tomcat_address: "127.0.0.1"
       tomcat_instances:
         - name: "tomcat"
+        - name: "tomcat-version-11"
+          version: 11
+          shutdown_port: 8030
+          non_ssl_connector_port: 8094
+          ssl_connector_port: 8456
+          ajp_port: 8022
+          access_log_max_days: 7
+          access_log_file_date_format: ".yyyy-MM-dd.HH"
         # - name: "tomcat-version-7"
         #   version: 7
         #   shutdown_port: 8007
@@ -84,6 +92,8 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
         #   access_log_prefix: my-access-logs
         #   access_log_suffix: ".log"
         #   access_log_pattern: "%h %l %u %t &quot;%r&quot; %s %b"
+        #   access_log_max_days: 7
+        #   access_log_file_date_format: ".yyyy-MM-dd.HH"
         # - name: "tomcat-config-files"
         #   shutdown_port: 8025
         #   non_ssl_connector_port: 8090
@@ -175,6 +185,8 @@ tomcat_access_log_directory: logs
 tomcat_access_log_prefix: localhost_access_log
 tomcat_access_log_suffix: ".txt"
 tomcat_access_log_pattern: "%h %l %u %t &quot;%r&quot; %s %b"
+tomcat_access_log_max_days: -1
+tomcat_access_log_file_date_format: ".yyyy-MM-dd"
 
 # This role allows multiple installations of Apache Tomcat, each in their own
 # location, potentially of different version.
@@ -206,6 +218,8 @@ tomcat_instances:
     access_log_prefix: "{{ tomcat_access_log_prefix }}"
     access_log_suffix: "{{ tomcat_access_log_suffix }}"
     access_log_pattern: "{{ tomcat_access_log_pattern }}"
+    access_log_max_days: "{{ tomcat_access_log_max_days }}"
+    access_log_file_date_format: "{{ tomcat_access_log_file_date_format }}"
     service_state: "{{ tomcat_service_state }}"
     service_enabled: "{{ tomcat_service_enabled }}"
 

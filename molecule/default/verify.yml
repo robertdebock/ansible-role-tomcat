@@ -33,3 +33,15 @@
         - false
       failed_when:
         - "'Apache Tomcat/11' not in tomcat_verify_version_11.stdout"
+
+    - name: Read the server.xml of the Tomcat 11 instance
+      ansible.builtin.slurp:
+        src: /opt/tomcat-version-11/conf/server.xml
+      register: tomcat_verify_server_xml
+
+    - name: Test if the access log rotation is configured
+      ansible.builtin.assert:
+        that:
+          - "'maxDays=\"7\"' in tomcat_verify_server_xml.content | b64decode"
+          - "'fileDateFormat=\".yyyy-MM-dd.HH\"' in tomcat_verify_server_xml.content | b64decode"
+        quiet: true
