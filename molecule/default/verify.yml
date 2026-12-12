@@ -45,3 +45,14 @@
           - "'maxDays=\"7\"' in tomcat_verify_server_xml.content | b64decode"
           - "'fileDateFormat=\".yyyy-MM-dd.HH\"' in tomcat_verify_server_xml.content | b64decode"
         quiet: true
+
+    - name: Check that the ROOT webapp is removed from the instance without ROOT
+      ansible.builtin.stat:
+        path: /opt/tomcat-no-root/webapps/ROOT
+      register: tomcat_verify_root
+
+    - name: Test that the ROOT webapp does not exist
+      ansible.builtin.assert:
+        that:
+          - not tomcat_verify_root.stat.exists
+        quiet: true
