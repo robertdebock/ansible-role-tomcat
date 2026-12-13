@@ -30,6 +30,18 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
           ajp_port: 8022
           access_log_max_days: 7
           access_log_file_date_format: ".yyyy-MM-dd.HH"
+        - name: "tomcat-no-root"
+          shutdown_port: 8027
+          shutdown_pass: shutme
+          non_ssl_connector_port: 8092
+          ssl_connector_port: 8454
+          ajp_port: 8021
+          remove_webapps:
+            - docs
+            - examples
+            - host-manager
+            - manager
+            - ROOT
         # - name: "tomcat-version-7"
         #   version: 7
         #   shutdown_port: 8007
@@ -266,6 +278,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 |[Debian](https://hub.docker.com/r/robertdebock/debian)|all|
 |[Fedora](https://hub.docker.com/r/robertdebock/fedora)|all|
 |[Ubuntu](https://hub.docker.com/r/robertdebock/ubuntu)|all|
+|[opensuse](https://hub.docker.com/r/robertdebock/opensuse)|all|
 
 The minimum version of Ansible (ansible-core) required is 2.20, tests are done with the latest release of ansible-core.
 
